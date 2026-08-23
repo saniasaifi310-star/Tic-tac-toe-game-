@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Tic Tac Toe Game</title>
+
+    <style>
+      /* 📱 Phone */
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 28px;
+    }
+
+    #game {
+        width: 90%;
+        max-width: 320px;
+        gap: 6px;
+    }
+
+    .box {
+        font-size: 35px;
+        border-radius: 10px;
+    }
+
+    #result {
+        width: 85%;
+        font-size: 18px;
+    }
+
+    #rebtn {
+        font-size: 15px;
+        padding: 9px 20px;
+    }
+}
+
+
+/* 📲 Tablet */
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    h1 {
+        font-size: 36px;
+    }
+
+    #game {
+        width: 80%;
+        max-width: 340px;
+        gap: 8px;
+    }
+
+    .box {
+        font-size: 42px;
+    }
+
+    #result {
+        width: 80%;
+        font-size: 20px;
+    }
+}
+
+
+/* 💻 Laptop / Desktop */
+@media (min-width: 1025px) {
+
+    h1 {
+        font-size: 40px;
+    }
+
+    #game {
+        width: 350px;
+        gap: 8px;
+    }
+
+    .box {
+        font-size: 45px;
+    }
+
+    #result {
+        width: 320px;
+    }
+}
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(
+                135deg,
+                #0f2027,
+                #203a43,
+                #2c5364
+            );
+        }
+
+
+        /* Heading */
+
+        .head {
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #ffb3d1;
+            font-size: 40px;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #c77dff;
+        }
+
+
+        /* Game Board */
+
+        #game {
+            width: 90%;
+            max-width: 350px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 8px;
+          position: relative;
+        }
+
+
+        /* Boxes */
+
+        .box {
+            width: 100%;
+            aspect-ratio: 1;
+
+            background: linear-gradient(
+                135deg,
+                #c77dff,
+                #ff70a6
+            );
+
+            color: white;
+
+            border: 2px solid
+                rgba(255, 255, 255, 0.3);
+
+            border-radius: 12px;
+
+            font-size: 45px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 0 15px
+                rgba(200, 125, 255, 0.4);
+        }
+
+
+        .box:hover {
+            transform: scale(1.03);
+        }
+
+
+        /* Result */
+
+        #result {
+            width: 80%;
+            max-width: 320px;
+
+            min-height: 50px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(
+                135deg,
+                #c77dff,
+                #ff70a6
+            );
+
+            color: white;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 8px 20px
+                rgba(200, 125, 255, 0.4);
+
+            border: 2px solid
+                rgba(255, 255, 255, 0.3);
+
+            font-size: 20px;
+            font-weight: bold;
+
+            text-align: center;
+
+            margin-top: 15px;
+            padding: 10px;
+          display: none;
+        }
+
+
+        /* Restart Button */
+
+        #rebtn {
+            margin-top: 15px;
+
+            padding: 10px 25px;
+
+            background: #ff70a6;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 10px;
+
+            font-size: 17px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 5px 15px
+                rgba(255, 112, 166, 0.4);
+        }
+
+
+        #result {
+    color: #fff;
+    text-shadow:
+        0 0 5px #fff,
+        0 0 10px #ff70a6,
+        0 0 20px #c77dff;
+
+    animation: textPop 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes textPop {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+}
+    
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="head">
+        <h1>Tic Tac Toe Game</h1>
+    </div>
+
+
+    <div id="game">
+
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+
+    </div>
+
+
+    <p id="result"></p>
+
+
+    <button id="rebtn">
+        Restart
+    </button>
+
+
+    <script>
+let boxes = document.querySelectorAll(".box");
+
+let result = document.getElementById("result");
+
+let Restart = document.getElementById("rebtn");
+
+
+let player = "X";
+
+let gameover = false;
+
+
+let winningPatterns = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+
+    [0, 4, 8],
+    [2, 4, 6]
+];
+
+
+boxes.forEach(function(box) {
+
+    box.addEventListener("click", function() {
+
+        if (box.innerText != "" || gameover) {
+            return;
+        }
+
+        box.innerText = player;
+
+        checkWinner();
+        if (!gameover) {
+
+            if (player == "X") {
+                player = "O";
+            }
+            else {
+                player = "X";
+            }
+
+        }
+
+    });
+
+});
+
+function checkWinner() {
+
+    for (let pattern of winningPatterns) {
+
+        let a = boxes[pattern[0]].innerText;
+        let b = boxes[pattern[1]].innerText;
+        let c = boxes[pattern[2]].innerText;
+
+        if (a != "" && a == b && b == c) {
+            result.style.display="flex";
+            result.innerText = "Player " + a + " Wins!";
+            result.classList.add("winner");
+          
+            gameover = true;
+
+            return;
+        }
+    }
+}
+
+Restart.addEventListener("click", function() {
+
+    boxes.forEach(function(box) {
+        box.innerText = "";
+    });
+
+    player = "X";
+
+    gameover = false;
+
+    result.innerText = "";
+
+    result.style.display = "none";
+  
+
+});
+
+      
+      
+      
+        
+
+    </script>
+
+
+</body>
+
+</html>
